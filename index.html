@@ -81,6 +81,21 @@ nav{display:flex;gap:28px}nav a{text-decoration:none;color:#e9dccb;font-weight:4
 .steps div{text-align:center}
 .steps span{display:inline-grid;place-items:center;width:64px;height:64px;border:1px solid var(--gold2);border-radius:50%;font-family:Amiri,serif;font-size:28px;color:var(--gold2);margin-bottom:18px;background:var(--bg)}
 .steps h3{font-size:23px;margin-bottom:6px}.steps p{margin:0 auto;color:var(--mute);font-size:16px;max-width:22em}
+.info{background:var(--card);border-block:1px solid var(--line)}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.arts details{background:var(--bg);border:1px solid var(--line);position:relative}
+.arts details::before{content:"";position:absolute;top:-1px;inset-inline:26px;height:2px;background:var(--gold)}
+.arts summary{cursor:pointer;list-style:none;padding:28px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.arts summary::-webkit-details-marker{display:none}
+.arts summary::after{content:"+";font-family:Amiri,serif;font-size:32px;color:var(--gold2);line-height:1}
+.arts details[open] summary::after{content:"\2212"}
+.arts summary small{display:block;color:var(--gold2);font-size:14px;font-weight:400}
+.arts summary h3{font-size:24px}
+.arts .bd{padding:0 26px 28px;color:var(--mute);font-size:16px}
+.arts .bd h4{margin:18px 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+.arts .bd p{margin:0 0 8px}.arts .bd ul{margin:0;padding-inline-start:20px}
+.note{max-width:720px;margin:28px auto 0;text-align:center;font-size:14px;color:var(--mute)}
+.arts summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .cta{background:radial-gradient(ellipse at 50% 0,#5a1320,var(--deep2) 70%);color:#f5ede0;text-align:center}
 .cta h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:12px}
 .cta p{color:#dccfc0;margin:0 auto 32px;max-width:34em}
@@ -89,7 +104,7 @@ footer{background:#170507;color:#a8968a;padding:30px 0;font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .float{position:fixed;bottom:20px;left:20px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:30}
 .float svg{width:32px;height:32px}
-@media(max-width:960px){.hero .w,.about .w{grid-template-columns:minmax(0,1fr)}.art{max-width:380px;margin:0 auto}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.ar,.steps{grid-template-columns:minmax(0,1fr)}nav,.hb{display:none}.frame{max-width:420px;width:100%;margin:0 auto}.sec{padding-block:72px}}
+@media(max-width:960px){.hero .w,.about .w{grid-template-columns:minmax(0,1fr)}.art{max-width:380px;margin:0 auto}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.ar,.steps,.arts{grid-template-columns:minmax(0,1fr)}nav,.hb{display:none}.frame{max-width:420px;width:100%;margin:0 auto}.sec{padding-block:72px}}
 @media(max-width:540px){.svc{grid-template-columns:minmax(0,1fr)}.hero .w{padding-top:110px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -97,7 +112,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header id="hd"><div class="w">
   <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#c8a465" stroke-width="1.6"><path d="M20 5v28M8 11h24M11 11l-5 12h10zM29 11l-5 12h10zM14 35h12"/><path d="M6 23a5 3 0 0 0 10 0M24 23a5 3 0 0 0 10 0"/></svg><span><b>عبدالرحمن الغامدي</b><small>للمحاماة والاستشارات القانونية</small></span></a>
-  <nav><a href="#about">من أنا</a><a href="#areas">مجالات الممارسة</a><a href="#services">الخدمات</a><a href="#contact">تواصل</a></nav>
+  <nav><a href="#about">من أنا</a><a href="#areas">مجالات الممارسة</a><a href="#services">الخدمات</a><a href="#info">معلومات قانونية</a><a href="#contact">تواصل</a></nav>
   <a class="btn gold hb" href="https://wa.me/966580595848?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener">احجز استشارة</a>
 </div></header>
 
@@ -161,6 +176,36 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div><b>٠٣</b><h3>مراجعة العقود</h3><p>مراجعة العقود قبل التوقيع وتحديد البنود التي تحتاج تعديلاً.</p></div>
     <div><b>٠٤</b><h3>الترافع في القضايا</h3><p>تمثيلك أمام المحاكم وإعداد اللوائح والمذكرات ومتابعة القضية حتى الحكم.</p></div>
   </div>
+</div></section>
+
+<section class="sec info" id="info"><div class="w">
+  <div class="head"><div class="kick">معلومات قانونية</div><h2>اعرف حقوقك</h2><p>معلومات عامة مبسّطة عن مسائل يكثر السؤال عنها.</p></div>
+  <div class="arts">
+    <details>
+      <summary><span><small>نظام العمل السعودي</small><h3>مكافأة نهاية الخدمة: كم تستحق؟</h3></span></summary>
+      <div class="bd">
+        <h4>إذا انتهى العقد أو أنهاه صاحب العمل</h4>
+        <ul><li>أول 5 سنوات: نصف راتب عن كل سنة.</li><li>كل سنة بعدها: راتب كامل.</li></ul>
+        <p>يُحسب على آخر أجر كنت تتقاضاه، وتُحسب أجزاء السنة بنسبتها.</p>
+        <h4>إذا استقلت أنت</h4>
+        <ul><li>أقل من سنتين: لا شيء.</li><li>من سنتين إلى 5 سنوات: ثلث المكافأة.</li><li>من 5 إلى 10 سنوات: ثلثا المكافأة.</li><li>10 سنوات فأكثر: كاملة.</li></ul>
+        <h4>مثال سريع</h4>
+        <p>راتبك 10,000 ريال واشتغلت 7 سنوات: أول 5 سنوات = 25,000، وآخر سنتين = 20,000، فالمجموع 45,000 ريال عند انتهاء العقد. وإذا استقلت (الثلثان) تصير 30,000 ريال.</p>
+      </div>
+    </details>
+    <details>
+      <summary><span><small>قبل التوقيع</small><h3>5 أشياء تتأكد منها قبل توقيع أي عقد</h3></span></summary>
+      <div class="bd">
+        <h4>1. هوية الأطراف وصفاتهم</h4><p>تأكد من الاسم ورقم الهوية أو السجل التجاري، وأن من يوقّع عن شركة مفوّض بذلك.</p>
+        <h4>2. المبلغ وطريقة الدفع</h4><p>اكتب المبلغ رقماً وكتابةً، وحدد مواعيد الدفعات وطريقتها.</p>
+        <h4>3. مدة العقد وطريقة إنهائه</h4><p>متى يبدأ ومتى ينتهي؟ هل يتجدد تلقائياً؟ وكيف تنهيه قبل وقته؟</p>
+        <h4>4. الشرط الجزائي</h4><p>كم الغرامة إذا أخل أحد الطرفين؟ وتأكد أنها واضحة ومتوازنة.</p>
+        <h4>5. الجهة المختصة بالنزاع</h4><p>المحكمة المختصة أو التحكيم، والمدينة التي يُنظر فيها النزاع.</p>
+        <p>ونصيحة زيادة: لا توقّع على صفحات فاضية، وخذ نسخة موقّعة لك.</p>
+      </div>
+    </details>
+  </div>
+  <p class="note">هذه معلومات عامة للتوعية ولا تغني عن الاستشارة القانونية في حالتك الخاصة. تواصل معنا لدراسة قضيتك.</p>
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="w">
