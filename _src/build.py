@@ -103,6 +103,7 @@ def page(path, title, desc, main, base="", ld=None, kind="website"):
 <footer class="foot"><div class="in"><span>© <span id="yr">2026</span> مكتب المحامي عبدالرحمن الغامدي. جميع الحقوق محفوظة.</span><span>المدينة المنورة، المملكة العربية السعودية</span></div></footer>
 <a class="fab" href="{WA}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">{use("wai")}</a>
 <script src="{base}site.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "1c48fb23be7f446f92b404542a8fa6d3"}}'></script>
 </body>
 </html>
 '''
